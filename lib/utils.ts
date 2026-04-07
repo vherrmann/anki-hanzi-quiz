@@ -1,0 +1,32 @@
+import HanziWriter from "hanzi-writer";
+
+export const createButton = (
+  id: string,
+  innerHTML: string,
+  onclick: ((this: GlobalEventHandlers, ev: PointerEvent) => any) | null,
+) => {
+  const button = document.createElement("button");
+  button.className = "quizButton";
+  button.id = id;
+  button.innerHTML = innerHTML;
+  button.onclick = onclick;
+  return button;
+};
+
+export const removeFadeOut = (el: SVGPathElement, speed: number) => {
+  el.style.transition = `opacity ${speed}ms linear`;
+  el.style.opacity = "0";
+  setTimeout(() => el.remove(), speed);
+};
+
+export async function hanziCharExistsP(c: string) {
+  let existsp = null;
+  await HanziWriter.loadCharacterData(c, {
+    onLoadCharDataSuccess: () => (existsp = true),
+    onLoadCharDataError: () => (existsp = false),
+  });
+  if (existsp == null) {
+    throw Error(`existsp is not allowed to be none anymore.`);
+  }
+  return existsp;
+}
