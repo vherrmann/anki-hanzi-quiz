@@ -174,7 +174,10 @@ export async function createQuizzesString({
   charsTargetQuiz.style.flexDirection = "column";
 
   for (const char of chinese) {
-    const existsp = await hanziCharExistsP(char);
+    const existsp = await hanziCharExistsP(
+      char,
+      extraWriterOptions?.charDataLoader,
+    );
     if (existsp) {
       const charTargetQuiz = await createQuizCharacter({
         quizSize,

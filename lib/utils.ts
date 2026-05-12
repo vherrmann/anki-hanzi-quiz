@@ -1,4 +1,4 @@
-import HanziWriter from "hanzi-writer";
+import HanziWriter, { type CharDataLoaderFn } from "hanzi-writer";
 
 export const createButton = (
   id: string,
@@ -19,11 +19,15 @@ export const removeFadeOut = (el: SVGPathElement, speed: number) => {
   setTimeout(() => el.remove(), speed);
 };
 
-export async function hanziCharExistsP(c: string) {
+export async function hanziCharExistsP(
+  c: string,
+  charDataLoader?: CharDataLoaderFn,
+) {
   let existsp = null;
   await HanziWriter.loadCharacterData(c, {
     onLoadCharDataSuccess: () => (existsp = true),
     onLoadCharDataError: () => (existsp = false),
+    charDataLoader,
   });
   if (existsp == null) {
     throw Error(`existsp is not allowed to be none anymore.`);
