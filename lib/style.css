@@ -22,9 +22,10 @@ button,
 
 button.quizButton {
     border-radius: 50%;
-    width: 3em;
-    height: 3em;
+    width: 2.5em;
+    height: 2.5em;
     margin: 1em 0.5em;
+    font: inherit;
     font-family: "Sans Serif", sans-serif;
     outline: none !important;
     box-sizing: border-box;
