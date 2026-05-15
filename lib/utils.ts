@@ -27,7 +27,8 @@ export async function hanziCharExistsP(
   await HanziWriter.loadCharacterData(c, {
     onLoadCharDataSuccess: () => (existsp = true),
     onLoadCharDataError: () => (existsp = false),
-    charDataLoader,
+    // apparently HanziWriter does not check if a specified charDataloader is undefined or not
+    ...(charDataLoader !== undefined && { charDataLoader }),
   });
   if (existsp == null) {
     throw Error(`existsp is not allowed to be none anymore.`);
