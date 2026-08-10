@@ -34,19 +34,27 @@ export async function createQuizCharacter({
     "http://www.w3.org/2000/svg",
     "svg",
   );
+  const charTargetShutter = document.createElement("div");
   const charTargetQuizTrace = document.createElementNS(
     "http://www.w3.org/2000/svg",
     "svg",
   );
-  charTargetQuizCanvas.appendChild(charTargetQuizBG);
-  charTargetQuizBG.style.position = "absolute";
-  charTargetQuizBG.style.zIndex = "-1";
-  charTargetQuizCanvas.appendChild(charTargetQuizTrace);
+
   charTargetQuizTrace.style.position = "absolute";
   charTargetQuizTrace.style.height = `${quizSize}px`;
   charTargetQuizTrace.style.width = `${quizSize}px`;
   charTargetQuizTrace.style.pointerEvents = "none";
+  charTargetQuizCanvas.appendChild(charTargetQuizTrace);
 
+  charTargetShutter.style.position = "absolute";
+  charTargetShutter.style.height = `${quizSize}px`;
+  charTargetShutter.style.width = `${quizSize}px`;
+  charTargetShutter.style.display = "none";
+  charTargetShutter.style.zIndex = "99999";
+  charTargetQuizCanvas.appendChild(charTargetShutter);
+
+  charTargetQuizBG.style.position = "absolute";
+  charTargetQuizBG.style.zIndex = "-1";
   charTargetQuizBG.setAttribute("width", quizSize.toString());
   charTargetQuizBG.setAttribute("height", quizSize.toString());
   const halfHSize = quizSize / 2;
@@ -60,13 +68,17 @@ export async function createQuizCharacter({
         <line x1="0"            y1="${halfHSize}"
               x2="${quizSize}"  y2="${halfHSize}" stroke="#DDD" />
         `;
+  charTargetQuizCanvas.appendChild(charTargetQuizBG);
+
   onUncomplete && onUncomplete();
   let paths: SVGPathElement[] = [];
   const setQuizRunning = (isRunning: boolean) => {
     if (isRunning) {
       skipNextBtn.removeAttribute("disabled");
+      charTargetShutter.style.display = "none";
     } else {
       skipNextBtn.setAttribute("disabled", "disabled");
+      charTargetShutter.style.display = "block";
     }
   };
   const removePaths = () => {
