@@ -30,4 +30,18 @@ button.quizButton {
     outline: none !important;
     box-sizing: border-box;
     padding: 0px;
+
+/* Night Mode */
+.nightMode button.quizButton {
+    background: #333;
+    color: #eee;
+    border: 1px solid #666;
+}
+
+.nightMode button.quizButton:hover {
+    background: #444;
+}
+
+.nightMode button.quizButton:active {
+    background: #555;
 }
