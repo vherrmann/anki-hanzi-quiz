@@ -127,30 +127,52 @@ export async function createQuizCharacter({
 
   // Buttons
   const charTargetQuizButtons = document.createElement("div");
-  const restartQuizBtn = createButton("restartQuizBtn", "↺", () => {
-    onUncomplete && onUncomplete();
-    removePaths();
-    startQuiz();
+  charTargetQuizButtons.style.width = "100%";
+  const restartQuizBtn = createButton({
+    id: "restartQuizBtn",
+    body: "↺",
+    tooltip: "Restart quiz",
+    onClick: () => {
+      onUncomplete && onUncomplete();
+      removePaths();
+      startQuiz();
+    },
   });
-  const animateAllBtn = createButton("animateAllBtn", "▶", () => {
-    setQuizRunning(false);
-    removePaths();
-    writerQuiz.animateCharacter({
-      onComplete: (_) => {
-        onComplete && onComplete();
-      },
-    });
+  const animateAllBtn = createButton({
+    id: "animateAllBtn",
+    body: "▶",
+    tooltip: "Animate strokes",
+    onClick: () => {
+      setQuizRunning(false);
+      removePaths();
+      writerQuiz.animateCharacter({
+        onComplete: (_) => {
+          onComplete && onComplete();
+        },
+      });
+    },
   });
-  const skipNextBtn = createButton("skipNextBtn", "›", () => {
-    writerQuiz.skipQuizStroke();
+  const skipNextBtn = createButton({
+    id: "skipNextBtn",
+    body: "›",
+    tooltip: "Show next stroke",
+    onClick: () => writerQuiz.skipQuizStroke(),
   });
-  const skipAllBtn = createButton("skipAllBtn", "⏭", () => {
-    setQuizRunning(false);
-    writerQuiz.showCharacter();
-    onComplete && onComplete();
+  const skipAllBtn = createButton({
+    id: "skipAllBtn",
+    body: "⏭",
+    tooltip: "Show character",
+    onClick: () => {
+      setQuizRunning(false);
+      writerQuiz.showCharacter();
+      onComplete && onComplete();
+    },
   });
-  const openDicBtn = createButton("openDicBtn", "📕", () => {
-    window.open("https://hanzicraft.com/character/" + char);
+  const openDicBtn = createButton({
+    id: "openDicBtn",
+    body: "📕",
+    tooltip: "Open dictionary",
+    onClick: () => window.open("https://hanzicraft.com/character/" + char),
   });
   charTargetQuizButtons.appendChild(restartQuizBtn);
   charTargetQuizButtons.appendChild(animateAllBtn);

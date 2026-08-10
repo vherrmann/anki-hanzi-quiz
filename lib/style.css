@@ -25,6 +25,14 @@ button.quizButton {
     color: #222;
     border: 1px solid #bbb;
 }
+
+button.quizButton[disabled="disabled"] {
+    opacity: 0.5;
+    background: #e5e5e5;
+    color: #111;
+    box-shadow: none;
+}
+
 /* Night Mode */
 .nightMode button.quizButton {
     background: #333;

@@ -1,15 +1,22 @@
 import HanziWriter, { type CharDataLoaderFn } from "hanzi-writer";
 
-export const createButton = (
-  id: string,
-  innerHTML: string,
-  onclick: ((this: GlobalEventHandlers, ev: PointerEvent) => any) | null,
-) => {
+export const createButton = ({
+  id,
+  body,
+  tooltip,
+  onClick,
+}: {
+  id: string;
+  body: string;
+  tooltip?: string;
+  onClick: ((this: GlobalEventHandlers, ev: PointerEvent) => any) | null;
+}) => {
   const button = document.createElement("button");
   button.className = "quizButton";
   button.id = id;
-  button.innerHTML = innerHTML;
-  button.onclick = onclick;
+  button.innerHTML = body;
+  button.onclick = onClick;
+  if (tooltip) button.title = tooltip;
   return button;
 };
 
